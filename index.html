@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Modern Website</title>
+  <meta name="description" content="A clean single-file modern website template (HTML/CSS/JS)." />
+  <style>
+    /* Reset & base */
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#06b6d4; --glass: rgba(255,255,255,0.03);
+      --radius:12px; --gap:18px; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,#071028 0%, #071726 60%); color:#dbe7f0; -webkit-font-smoothing:antialiased; line-height:1.45;
+      padding:28px; display:flex; align-items:flex-start; justify-content:center;
+    }
+
+    /* Container */
+    .site{
+      width:100%; max-width:1100px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:18px; padding:28px; box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+    }
+
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:46px; height:46px; border-radius:10px; background:linear-gradient(135deg,var(--accent), #7c3aed); display:grid; place-items:center; font-weight:700}
+    .sitename{font-size:1.05rem; font-weight:700}
+    nav{display:flex; gap:12px}
+    nav a{color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:10px}
+    nav a:hover{color:var(--accent); background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent), #7c3aed); color:#021; padding:8px 12px; border-radius:10px; font-weight:600; text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; margin-top:22px}
+    .hero h1{font-size:2rem; margin:0 0 10px}
+    .hero p{color:var(--muted); margin:0 0 18px}
+    .cards{display:flex; gap:12px; flex-wrap:wrap}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01)); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)}
+
+    /* Feature list */
+    .features{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+    .feature{padding:16px; border-radius:12px; background:var(--card)}
+    .feature h3{margin:0 0 8px}
+    .feature p{margin:0; color:var(--muted); font-size:0.95rem}
+
+    /* Contact */
+    .contact{margin-top:22px; display:grid; grid-template-columns:1fr 320px; gap:18px}
+    form{display:flex; flex-direction:column; gap:12px}
+    label{font-size:0.85rem; color:var(--muted)}
+    input,textarea{background:transparent; border:1px solid rgba(255,255,255,0.05); padding:10px 12px; border-radius:10px; color:inherit}
+    textarea{min-height:120px}
+    button{padding:10px 14px; border-radius:10px; border:0; font-weight:700; cursor:pointer; background:linear-gradient(90deg,var(--accent), #7c3aed);}
+
+    footer{margin-top:24px; color:var(--muted); font-size:0.9rem; display:flex; justify-content:space-between; align-items:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+      body{padding:18px}
+    }
+    @media (max-width:520px){
+      .features{grid-template-columns:1fr}
+      nav{display:none}
+      header{gap:10px}
+      .logo{width:44px;height:44px}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.03); font-weight:600}
+  </style>
+</head>
+<body>
+  <main class="site" role="main">
+    <header>
+      <div class="brand">
+        <div class="logo">SM</div>
+        <div>
+          <div class="sitename">SimpleModern</div>
+          <div class="muted" style="font-size:0.85rem">One-file HTML demo</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Get in touch</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">A clean, responsive single-file website</h1>
+        <p>Copy this single HTML file to get a professional-looking landing page with a hero, feature grid, gallery and contact form — no frameworks required.</p>
+        <div class="cards" role="list">
+          <div class="card" role="listitem">
+            <strong>Fast</strong>
+            <div class="muted">Small, no-build setup</div>
+          </div>
+          <div class="card" role="listitem">
+            <strong>Accessible</strong>
+            <div class="muted">Semantic markup and responsive layout</div>
+          </div>
+          <div class="card" role="listitem">
+            <strong>Customizable</strong>
+            <div class="muted">Easy colors, fonts and sections</div>
+          </div>
+        </div>
+      </div>
+
+      <aside style="padding:18px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03)">
+        <h3 style="margin-top:0">Quick stats</h3>
+        <div style="display:flex; gap:10px; flex-direction:column">
+          <div class="pill">Uptime: 99.99%</div>
+          <div class="pill">Perf: <span class="muted">Very fast</span></div>
+          <div class="pill">Users: <span class="muted">—</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="features" class="features" aria-label="Features">
+      <article class="feature">
+        <h3>Responsive layout</h3>
+        <p>Grid-based, mobile-first layout adapts to small and large screens automatically.</p>
+      </article>
+      <article class="feature">
+        <h3>Lightweight</h3>
+        <p>No external dependencies — pure HTML/CSS/vanilla JS so it loads quickly.</p>
+      </article>
+      <article class="feature">
+        <h3>Accessible</h3>
+        <p>Semantic structure, readable contrast and clear focus order for assistive tech.</p>
+      </article>
+    </section>
+
+    <section id="gallery" style="margin-top:18px">
+      <h2 style="margin:0 0 12px">Gallery</h2>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px">
+        <!-- Placeholder boxes instead of images to keep this single file without external assets -->
+        <div style="height:90px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03)"></div>
+        <div style="height:90px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03)"></div>
+        <div style="height:90px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03)"></div>
+        <div style="height:90px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03)"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div>
+        <h2 style="margin-top:0">Contact Us</h2>
+        <form id="contactForm" onsubmit="return handleSubmit(event)" novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" required placeholder="Your name">
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com">
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required placeholder="Tell us about your project"></textarea>
+
+          <div style="display:flex; gap:8px; align-items:center">
+            <button type="submit">Send message</button>
+            <div id="status" class="muted" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+
+      <aside style="padding:16px; border-radius:12px; background:var(--card); display:flex; flex-direction:column; gap:10px">
+        <strong>Office</strong>
+        <div class="muted">123 Demo Street, City</div>
+        <div class="muted">hello@example.com</div>
+        <div class="muted">+1 (555) 123-456</div>
+      </aside>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> SimpleModern</div>
+      <div class="muted">Built with ♥ — single-file demo</div>
+    </footer>
+  </main>
+
+  <script>
+    // Small JS to wire interactions — no external libs
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(ev){
+      ev.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('status');
+
+      if(!name || !email || !message){
+        status.textContent = 'Please complete all fields.';
+        return false;
+      }
+
+      // Simulate send (this is client-side only)
+      status.textContent = 'Sending...';
+      setTimeout(()=>{
+        status.textContent = 'Message sent — thank you! (demo only)';
+        ev.target.reset();
+      }, 800);
+      return false;
+    }
+  </script>
+</body>
+</html>
